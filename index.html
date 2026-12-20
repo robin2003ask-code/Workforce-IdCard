@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body class="loginPage-body">
+
+    <div class="login-staus-div">
+        <img src="asset/verified.png" height="50px" class="verified-img" style="display: none;">
+        <h1 class="login-alert-status"></h1>
+    </div>
+
+    <div class="login-coantiner">
+        <div class="login-form">
+            <h1 class="heading" id="login-heading">Login</h1>
+
+            <hr style="width: 90%;">
+
+            <label class="userName-label" name="userName">UserName
+                <span><input required name="userName" class="userName"><img src="asset/user.png" height="30px"></span>
+            </label>
+
+            <label class=" userName-label" name="Password">
+                Password
+                <span><input required type="password" name="password" class="password"><img src="asset/lock.png"
+                        height="30px"></span>
+            </label>
+
+            <button type="submit" class="loginBtn">Login</button>
+        </div>
+    </div>
+
+    <script>
+        // Login Section
+        const verifiedImg = document.querySelector(".verified-img");
+        const loginStatus = document.querySelector(".login-staus-div");
+        const loginAlertStatus = document.querySelector(".login-alert-status");
+        const loginHeading = document.getElementById("login-heading");
+        const userName = document.querySelector(".userName");
+        const password = document.querySelector(".password");
+        const loginBtn = document.querySelector(".loginBtn");
+
+        loginBtn.addEventListener("click", (event) => {
+
+            event.preventDefault();
+
+            let enteredUserName = userName.value.trim();
+            let enteredPassword = password.value;
+
+            // Database username and password (demo only)
+            const dbUserName = "Apex";
+            const dbPassword = "Apex@123";
+
+            // Validate empty fields
+            if (enteredUserName === "" || enteredPassword === "") {
+                loginStatus.style = "top: 100px";
+                verifiedImg.style = "display: none";
+                loginAlertStatus.innerHTML = "⚠️ Please enter Username and Password";
+                loginAlertStatus.style = "font-size: 15px";
+
+                setTimeout(() => {
+                    loginStatus.style = "top: -100";
+                }, 1000)
+                return;
+            }
+
+            // Validate login credentials
+            if (enteredUserName === dbUserName &&
+                enteredPassword === dbPassword) {
+
+                verifiedImg.style = "display: block";   
+                loginStatus.style = "top: 100px";
+                loginAlertStatus.innerHTML = "Success";
+
+                setTimeout(() => {
+                    loginStatus.style = "top: -100";
+                }, 1000)
+
+                setTimeout(() => {
+                    window.location.href = "hompage.html";
+                }, 1600)
+
+            } else if (enteredUserName !== dbUserName) {
+
+                loginStatus.style = "top: 100px";
+                verifiedImg.style = "display: none";
+                loginAlertStatus.innerHTML = "❌ Invaid UserName";
+                loginAlertStatus.style = "font-size: 15px";
+
+
+                setTimeout(() => {
+                    loginStatus.style = "top: -100";
+                }, 1000)
+
+            } else {
+
+                loginStatus.style = "top: 100px";
+                verifiedImg.style = "display: none";
+                loginAlertStatus.innerHTML = "❌ Invaid Password";
+                loginAlertStatus.style = "font-size: 15px";
+
+
+                setTimeout(() => {
+                    loginStatus.style = "top: -100";
+                }, 1000)
+
+            }
+
+        });
+    </script>
+</body>
+
+</html>
